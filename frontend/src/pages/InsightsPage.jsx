@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Shield, Cpu, BarChart2, Award, AlertTriangle, CheckCircle2, Database, Info } from 'lucide-react'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts'
-import axios from 'axios'
+import api from '../api'
 
 export default function InsightsPage() {
   const [modelInfo, setModelInfo] = useState([])
@@ -10,8 +10,8 @@ export default function InsightsPage() {
 
   useEffect(() => {
     Promise.all([
-      axios.get('http://localhost:8000/api/model-info'),
-      axios.get('http://localhost:8000/api/feature-importance')
+      api.get('/api/model-info'),
+      api.get('/api/feature-importance')
     ])
       .then(([infoRes, impRes]) => {
         setModelInfo(infoRes.data)

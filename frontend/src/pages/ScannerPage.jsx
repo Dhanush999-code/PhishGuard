@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Search, Shield, AlertTriangle, CheckCircle2, RefreshCw, Cpu, Globe, ArrowRight, HelpCircle, FileText } from 'lucide-react'
-import axios from 'axios'
+import api from '../api'
 
 export default function ScannerPage() {
   const [activeTab, setActiveTab] = useState('url') // 'url' or 'full'
@@ -21,7 +21,7 @@ export default function ScannerPage() {
 
   useEffect(() => {
     // Load dataset samples for full mode
-    axios.get('http://localhost:8000/api/samples')
+    api.get('/api/samples')
       .then(res => {
         setSamples(res.data)
         if (res.data.length > 0) {
@@ -41,7 +41,7 @@ export default function ScannerPage() {
     setScanResult(null)
 
     try {
-      const res = await axios.post('http://localhost:8000/api/scan', { url: urlInput })
+      const res = await api.post('/api/scan', { url: urlInput })
       setScanResult(res.data)
       setHistory(prev => [res.data, ...prev.slice(0, 9)]) // keep last 10
     } catch (err) {
@@ -69,7 +69,7 @@ export default function ScannerPage() {
     setFullResult(null)
 
     try {
-      const res = await axios.post('http://localhost:8000/api/predict', { features: featureForm })
+      const res = await api.post('/api/predict', { features: featureForm })
       setFullResult(res.data)
     } catch (err) {
       setError(err.response?.data?.detail || 'Failed to predict')
@@ -268,7 +268,7 @@ export default function ScannerPage() {
                     className="bg-background border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-primary"
                   >
                     {samples.map(s => (
-                      <option key={s.id} value={s.id}>Sample #{s.id + 1} ({s.actual_result === 1 ? 'Phishing' : 'Legitimate'})</option>
+                      <option key={s.id} value={s.id}>Sample #{s.id + 1} ({s.actual_result === -1 ? 'Phishing' : 'Legitimate'})</option>
                     ))}
                   </select>
                 </div>

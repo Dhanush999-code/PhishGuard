@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Shield, Lock, Cpu, ArrowRight, CheckCircle2, AlertTriangle, Activity, Database, Globe } from 'lucide-react'
-import axios from 'axios'
+import api from '../api'
 
 export default function LandingPage() {
   const [health, setHealth] = useState(null)
 
   useEffect(() => {
-    axios.get('http://localhost:8000/api/health')
+    api.get('/api/health')
       .then(res => setHealth(res.data))
       .catch(err => console.error(err))
   }, [])

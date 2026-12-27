@@ -4,6 +4,19 @@ PhishGuard is a machine learning-based cybersecurity web application designed to
 
 The application combines Random Forest classification, a FastAPI backend, and an interactive React frontend to provide predictions, model insights, and explainable analysis.
 
+## Live Demo
+
+[Launch PhishGuard](https://phishguard-frontend-xayo.onrender.com/)
+
+### Deployment
+
+- Frontend: Render
+- Backend: Render (FastAPI)
+- Model Inference: Random Forest
+- Hosting: Cloud-based deployment
+
+Note: The backend may take a moment to start due to
+Render's free-tier cold start.
 
 
 ## Features
